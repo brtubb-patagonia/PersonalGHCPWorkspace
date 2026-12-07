@@ -59,38 +59,84 @@ function Get-D365DevelopmentMode {
     }
 
     $properties = Get-ItemProperty -Path $registry.path -ErrorAction SilentlyContinue
-    if ($null -eq $properties) {
-        if ($Required) {
-            throw "D365 development registry key was not found: $($registry.path)"
-        }
-        return $null
-    }
-
-    $value = $properties.PSObject.Properties[$registry.value]
-    if ($null -eq $value) {
-        if ($Required) {
-            throw "D365 development registry value '$($registry.value)' was not found at $($registry.path)."
-        }
-        return $null
-    }
-
-    $compatibilityMode = [int]$value.Value
-    $mode = switch ($compatibilityMode) {
-        ([int]$registry.udeValue) { 'UDE'; break }
-        ([int]$registry.cheValue) { 'CHE'; break }
-        default {
-            if ($Required) {
-                throw "Unknown D365 CompatibilityMode value '$compatibilityMode' at $($registry.path)\$($registry.value). Expected $($registry.udeValue)=UDE or $($registry.cheValue)=CHE."
+    if ($null -ne $properties) {
+        $value = $properties.PSObject.Properties[$registry.value]
+        if ($null -ne $value) {
+            $compatibilityMode = [int]$value.Value
+            $mode = switch ($compatibilityMode) {
+                ([int]$registry.udeValue) { 'UDE'; break }
+                ([int]$registry.cheValue) { 'CHE'; break }
+                default {
+                    if ($Required) {
+                        throw "Unknown D365 CompatibilityMode value '$compatibilityMode' at $($registry.path)\$($registry.value). Expected $($registry.udeValue)=UDE or $($registry.cheValue)=CHE."
+                    }
+                    return $null
+                }
             }
-            return $null
+
+            return [pscustomobject]@{
+                Mode = $mode
+                CompatibilityMode = $compatibilityMode
+                RegistryPath = $registry.path
+                RegistryValue = $registry.value
+                XppConfigPath = $null
+                FrameworkDirectory = $null
+                ModelStoreFolder = $null
+                DebugSourceFolder = $null
+                RuntimePackagesDirectory = $null
+                ReferencePackagesPaths = $null
+                Source = 'CompatibilityMode'
+            }
         }
     }
 
-    return [pscustomobject]@{
-        Mode = $mode
-        CompatibilityMode = $compatibilityMode
-        RegistryPath = $registry.path
-        RegistryValue = $registry.value
+    $udeRegistry = $profile.d365.udeDetectionRegistry
+    if (
+        $udeRegistry -and
+        $udeRegistry.path -and
+        $udeRegistry.currentMetadataConfigValue -and
+        $udeRegistry.frameworkDirectoryValue -and
+        $null -ne $udeRegistry.runtimeHostType
+    ) {
+        $udeProperties = Get-ItemProperty -Path $udeRegistry.path -ErrorAction SilentlyContinue
+        if ($null -ne $udeProperties) {
+            $configValue = $udeProperties.PSObject.Properties[$udeRegistry.currentMetadataConfigValue]
+            $frameworkValue = $udeProperties.PSObject.Properties[$udeRegistry.frameworkDirectoryValue]
+            if (
+                $null -ne $configValue -and
+                $null -ne $frameworkValue -and
+                (Test-Path -LiteralPath $configValue.Value)
+            ) {
+                $udeConfig = Get-Content -LiteralPath $configValue.Value -Raw |
+                    ConvertFrom-Json -ErrorAction SilentlyContinue
+                if (
+                    $null -ne $udeConfig -and
+                    [int]$udeConfig.RuntimeHostType -eq [int]$udeRegistry.runtimeHostType -and
+                    $udeConfig.FrameworkDirectory -and
+                    [System.IO.Path]::GetFullPath($udeConfig.FrameworkDirectory) -eq
+                        [System.IO.Path]::GetFullPath($frameworkValue.Value)
+                ) {
+                    return [pscustomobject]@{
+                        Mode = 'UDE'
+                        CompatibilityMode = $null
+                        RegistryPath = $udeRegistry.path
+                        RegistryValue = $udeRegistry.currentMetadataConfigValue
+                        XppConfigPath = $configValue.Value
+                        FrameworkDirectory = $udeConfig.FrameworkDirectory
+                        ModelStoreFolder = $udeConfig.ModelStoreFolder
+                        DebugSourceFolder = $udeConfig.DebugSourceFolder
+                        RuntimePackagesDirectory = $udeConfig.RuntimePackagesDirectory
+                        ReferencePackagesPaths = @($udeConfig.ReferencePackagesPaths)
+                        Source = 'UDE metadata configuration'
+                    }
+                }
+            }
+        }
     }
+
+    if ($Required) {
+        throw "D365 development mode could not be detected. The legacy CompatibilityMode value is absent and no valid UDE metadata configuration was found."
+    }
+    return $null
 }
 

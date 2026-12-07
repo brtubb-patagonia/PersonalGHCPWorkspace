@@ -61,6 +61,13 @@
           "udeValue": 0,
           "cheValue": 1
         },
+        "udeDetectionRegistry": {
+          "path": "HKCU:\\SOFTWARE\\Microsoft\\Dynamics\\AX7\\Development\\Configurations",
+          "currentMetadataConfigValue": "CurrentMetadataConfig",
+          "frameworkDirectoryValue": "FrameworkDirectory",
+          "runtimeHostType": 4,
+          "precedence": "legacyCompatibilityModeFirst"
+        },
         "environmentLayout": {
           "ude": {
             "description": "Microsoft models are installed outside the repository in the user's Dynamics 365 AppData runtime layout.",

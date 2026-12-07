@@ -107,13 +107,21 @@ if ($profile) {
     if (-not $profile.d365.developmentModeRegistry) {
         Add-VerificationError 'The D365 development-mode registry configuration is missing.'
     }
+    if (-not $profile.d365.udeDetectionRegistry) {
+        Add-VerificationError 'The modern D365 UDE detection registry configuration is missing.'
+    }
 
     try {
         $developmentMode = Get-D365DevelopmentMode
         if ($developmentMode) {
-            Write-Host "Detected D365 development mode: $($developmentMode.Mode) (CompatibilityMode=$($developmentMode.CompatibilityMode))." -ForegroundColor DarkGray
+            $details = if ($developmentMode.CompatibilityMode -ne $null) {
+                "CompatibilityMode=$($developmentMode.CompatibilityMode)"
+            } else {
+                "XPP config=$($developmentMode.XppConfigPath)"
+            }
+            Write-Host "Detected D365 development mode: $($developmentMode.Mode) ($details; source=$($developmentMode.Source))." -ForegroundColor DarkGray
         } else {
-            Add-VerificationWarning 'D365 development mode could not be detected from CompatibilityMode in the configured registry key.'
+            Add-VerificationWarning 'D365 development mode could not be detected from the configured legacy or UDE metadata markers.'
         }
     } catch {
         Add-VerificationWarning "D365 development-mode detection failed: $($_.Exception.Message)"

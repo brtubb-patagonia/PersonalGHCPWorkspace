@@ -59,9 +59,12 @@ Do not treat every D365 model visible on disk as source-controlled custom code.
   distinguishes source-controlled models from Microsoft OOB models.
 - `PatExtensions` is the primary Patagonia customization model. Extend OOB
   objects from it rather than editing Microsoft base objects.
-- Determine UDE versus CHE from
-  `HKLM\SOFTWARE\Microsoft\Dynamics\AX\Development\CompatibilityMode`:
-  `0 = UDE`, `1 = CHE`. Do not infer the mode from a folder name.
+- Determine UDE versus CHE with `Get-D365DevelopmentMode -Required`. It uses
+  `HKLM\SOFTWARE\Microsoft\Dynamics\AX\Development\CompatibilityMode` when
+  present (`0 = UDE`, `1 = CHE`), then falls back to the current UDE
+  `CurrentMetadataConfig` and matching `FrameworkDirectory` under
+  `HKCU\SOFTWARE\Microsoft\Dynamics\AX7\Development\Configurations`. Do not
+  infer the mode from a folder name alone.
 
 Invoke `d365-development` before D365FO implementation work, then follow the
 owning D365 repository's current `CLAUDE.md` and local skills.

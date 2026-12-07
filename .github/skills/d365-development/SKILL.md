@@ -12,14 +12,14 @@ Microsoft out-of-box source.
 ## Detect the Active Mode
 
 Do not infer CHE versus UDE from URLs, repo paths, or the presence of a model
-folder. Read the authoritative local registry value:
+folder. Run the shared detector:
 
 ```powershell
 . ".\scripts\lib-config.ps1"
 Get-D365DevelopmentMode -Required
 ```
 
-The configured registry indicator is:
+The configured legacy registry indicator is:
 
 ```text
 HKLM\SOFTWARE\Microsoft\Dynamics\AX\Development
@@ -33,8 +33,27 @@ Interpretation:
 | `0` | UDE |
 | `1` | CHE |
 
-If the key or value is absent, stop and have the user verify the active D365
-development installation. Do not silently select a mode from directory names.
+Current UDE installs can omit that legacy key. The detector then checks
+`HKCU\SOFTWARE\Microsoft\Dynamics\AX7\Development\Configurations` for the
+selected `CurrentMetadataConfig` JSON and matching `FrameworkDirectory`. It
+accepts the current configuration as UDE only when the file exists and reports
+runtime host type `4`.
+
+The legacy marker is evaluated first and wins in a mixed installation. A CHE
+may retain `CurrentMetadataConfig`, `FrameworkDirectory`, and UDE runtime
+packages even though its active development mode is still CHE.
+
+For UDE, the detector result directly exposes the selected roots:
+
+- `FrameworkDirectory` and `ReferencePackagesPaths`: Microsoft OOB/reference
+  packages
+- `ModelStoreFolder` and `DebugSourceFolder`: tracked custom/ISV source
+- `RuntimePackagesDirectory`: active UDE runtime package symlink directory
+- `XppConfigPath`: selected XPP configuration used to resolve those paths
+
+If neither detection path is valid, stop and have the user verify the active
+D365 development installation. Do not silently select a mode from directory
+names.
 
 ## Repository Ownership
 

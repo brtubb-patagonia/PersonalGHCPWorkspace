@@ -98,17 +98,23 @@ can be valid while custom source lives separately in the D365 repository's
 `PackagesLocalDirectory`. This split is intentional and is documented by the
 `d365-development` skill.
 
-Detect the active development mode from the Dynamics registry:
+Detect the active development mode:
 
 ```powershell
 . ".\scripts\lib-config.ps1"
 Get-D365DevelopmentMode -Required
 ```
 
-The authoritative value is `CompatibilityMode` at
-`HKLM\SOFTWARE\Microsoft\Dynamics\AX\Development`: `0` means UDE and `1`
-means CHE. If the key is absent in the current Windows session, verify that the
-development machine and registry hive match the active environment.
+The legacy `CompatibilityMode` value at
+`HKLM\SOFTWARE\Microsoft\Dynamics\AX\Development` is used when present:
+`0` means UDE and `1` means CHE. Current UDE installs can omit that key. On
+those machines the helper instead validates
+`HKCU\SOFTWARE\Microsoft\Dynamics\AX7\Development\Configurations`, reading its
+selected `CurrentMetadataConfig` JSON and matching `FrameworkDirectory`. The
+selected UDE configuration must identify runtime host type `4` and point to an
+existing `PackagesLocalDirectory`. If a machine has both legacy `CompatibilityMode`
+and UDE-oriented metadata configuration, `CompatibilityMode` wins. This matters
+because UDE configuration can remain installed on a CHE.
 
 ## 8. D365FO Application Insights
 

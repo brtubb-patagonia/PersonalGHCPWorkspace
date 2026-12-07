@@ -1,0 +1,30 @@
+# Local credentials and authentication state
+.env
+.env.*
+**/creds.local
+**/auth.json
+*.pem
+*.key
+*.pfx
+
+# Local workspace resolution
+personal.code-workspace
+
+# Temporary outputs
+tmp/*
+!tmp/.gitkeep
+out/
+$out/
+$log/
+*.log
+
+# Generated caches and tooling state
+__pycache__/
+*.pyc
+node_modules/
+.pytest_cache/
+.vs/
+
+# VS Code local state
+.vscode/*.local.json
+

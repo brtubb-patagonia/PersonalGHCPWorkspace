@@ -1,0 +1,46 @@
+{
+  "_comment": "D365FO environment registry. Committed - contains no secrets, only base URLs and metadata. Auth is per-user via 'az account get-access-token'. Referenced by the d365-odata skill; pass a friendly name to a script via -Environment. Production is deliberately not listed.",
+  "defaultEnvironment": "uat",
+  "environments": [
+    {
+      "name": "uat",
+      "displayName": "Patagonia UAT",
+      "url": "https://patagonia-uat.sandbox.operations.dynamics.com",
+      "tier": "sandbox",
+      "hosting": "MS-hosted sandbox",
+      "purpose": "Shared UAT sandbox for cross-project testing and representative-data validation.",
+      "state": "active",
+      "writePolicy": "ask"
+    },
+    {
+      "name": "devche-tubb-dax357",
+      "displayName": "Tubb Dev CHE (DAX357)",
+      "url": "https://uswstrgdax357c50e10ff38d4d059devaos.axcloud.dynamics.com",
+      "tier": "dev",
+      "hosting": "CHE",
+      "purpose": "Main personal development environment. Cloud Hosted Environment - full VM access, PackagesLocalDirectory on K:, used for X++ builds and metadata work.",
+      "state": "active",
+      "writePolicy": "allow"
+    },
+    {
+      "name": "vnext",
+      "displayName": "Patagonia vNext",
+      "url": "https://patagonia-vnext.sandbox.operations.dynamics.com",
+      "tier": "sandbox",
+      "hosting": "MS-hosted sandbox",
+      "purpose": "vNext sandbox referenced by Azure integration configs. Host did not resolve on last check - confirm whether it still exists.",
+      "state": "unreachable",
+      "writePolicy": "ask"
+    },
+    {
+      "name": "dev-tubb",
+      "displayName": "Tubb Dev UDE",
+      "url": "https://tubbdaxude.operations.dynamics.com",
+      "tier": "dev",
+      "hosting": "UDE",
+      "purpose": "Unified Developer Environment - NOT a CHE. Largely empty, not a reliable source of test data.",
+      "state": "sparse-data",
+      "writePolicy": "allow"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "env": {
+    "D365_METADATA_BIN": "C:/Users/t1_bri.tub/AppData/Local/Microsoft/Dynamics365/10.0.2790.93/PackagesLocalDirectory/bin",
+    "D365_PATD365_EXE": "C:/Users/t1_bri.tub/source/repos/D365_Cutover/PatProjects/PatD365CLI/PatD365CLI/bin/Debug/net48/patd365.exe"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(az *)",
+      "Bash(m365 *)",
+      "Bash(powershell *)",
+      "Write(tmp/*)",
+      "Bash(C:/Users/t1_bri.tub/source/repos/D365_Cutover/PatProjects/PatD365CLI/PatD365CLI/bin/Debug/net48/patd365.exe *)"
+    ]
+  }
+}

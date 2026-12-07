@@ -1,0 +1,82 @@
+{
+  "defaultProfile": "patagonia",
+  "profiles": {
+    "patagonia": {
+      "azureDevOps": {
+        "organization": "https://dev.azure.com/Patagonia",
+        "project": "D365",
+        "workItemUrl": "https://patagonia.visualstudio.com/D365/_workitems/edit"
+      },
+      "confluence": {
+        "cloudId": "bb210de1-7f66-472e-a040-e46f89e6e504",
+        "siteUrl": "https://patagonia.atlassian.net/wiki",
+        "defaultSpaceKey": "~598473881",
+        "personalSpaceKey": "~598473881",
+        "personalSpaceUrl": "https://patagonia.atlassian.net/wiki/spaces/~598473881/overview"
+      },
+      "sharePoint": {
+        "tenantHost": "patagonia.sharepoint.com",
+        "sitePath": "/IT/ITDevelopment",
+        "siteAddress": "patagonia.sharepoint.com:/IT/ITDevelopment:",
+        "fallbackDriveId": "b!A-xH89M5zkGF7WcDBPX6D_NPeayGpj1EkPLXIX7K6P_DNvsRZxTgQ5S-YSS-Y50v"
+      },
+      "m365": {
+        "tenant": "patagonia.com"
+      },
+      "snowflake": {
+        "connections": [
+          "d365_uat",
+          "d365_prod",
+          "trove",
+          "rl_uat"
+        ]
+      },
+      "appInsights": {
+        "environments": {
+          "prod": {
+            "app": "USWSTAIDAX101",
+            "resourceGroup": "USWSTRGDAX101",
+            "subscription": "Pat-Production"
+          },
+          "nonprod": {
+            "app": "USWSTAIDAX301",
+            "resourceGroup": "USWSTRGDAX301",
+            "subscription": "PAT-Dev"
+          },
+          "test": {
+            "app": "USWSTAIDAX201",
+            "resourceGroup": "USWSTRGDAX201",
+            "subscription": "PAT-Staging"
+          }
+        }
+      },
+      "d365": {
+        "environmentRegistry": "config/patagonia/d365fo-environments.json",
+        "repositoryFolder": "../D365_Cutover",
+        "customModelPath": "PackagesLocalDirectory/PatExtensions",
+        "primaryModel": "PatExtensions",
+        "developmentModeRegistry": {
+          "path": "HKLM:\\SOFTWARE\\Microsoft\\Dynamics\\AX\\Development",
+          "value": "CompatibilityMode",
+          "udeValue": 0,
+          "cheValue": 1
+        },
+        "environmentLayout": {
+          "ude": {
+            "description": "Microsoft models are installed outside the repository in the user's Dynamics 365 AppData runtime layout.",
+            "customCodeLocation": "D365_Cutover/PackagesLocalDirectory",
+            "oobLocationPattern": "%LOCALAPPDATA%/Microsoft/Dynamics365",
+            "configSource": "%LOCALAPPDATA%/Microsoft/Dynamics365/XPPConfig/<active-config>.json"
+          },
+          "che": {
+            "description": "Microsoft and custom models coexist under one PackagesLocalDirectory, but OOB models are ignored by Git.",
+            "customCodeLocation": "K:/AosService/PackagesLocalDirectory",
+            "oobAndCustomLocation": "K:/AosService/PackagesLocalDirectory",
+            "configSource": "DynamicsDevConfig.xml"
+          }
+        }
+      }
+    }
+  }
+}
+

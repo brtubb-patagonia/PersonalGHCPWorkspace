@@ -1,0 +1,11 @@
+{
+  "folders": [
+    { "path": ".", "name": "Personal GHCP Workspace" },
+    { "path": "<D365-repo-path>", "name": "D365 Cutover" },
+    { "path": "<Integration-repo-path>", "name": "Integrations - Azure" },
+    { "path": "<ReverseLogix-repo-path>", "name": "ReverseLogix API" },
+    { "path": "<Snowflake-repo-path>", "name": "Snowflake" }
+  ],
+  "settings": {}
+}
+

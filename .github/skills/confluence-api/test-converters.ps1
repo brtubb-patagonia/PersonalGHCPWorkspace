@@ -243,6 +243,22 @@ Assert-NotContains 'image markdown is not left as literal text' $html '![Diagram
 Assert-Contains 'inline code angle brackets are re-escaped' $html '<code>inline &lt;code&gt;</code>'
 Assert-Contains 'table header cell' $html '<th><p><strong>A</strong></p></th>'
 
+# Markdown allows wrapped list items to continue on indented lines or on the
+# next unindented line. Both must remain in the same <li><p> instead of becoming
+# separate paragraphs and one-item lists.
+$mdIn = @'
+- First sentence wraps onto
+  an indented continuation line.
+- Second sentence uses
+a lazy continuation line.
+- Third item stays separate.
+'@
+$html = Convert-MarkdownToStorage $mdIn '' $false
+Assert-Contains 'indented list continuation stays in item' $html '<li><p>First sentence wraps onto an indented continuation line.</p></li>'
+Assert-Contains 'lazy list continuation stays in item' $html '<li><p>Second sentence uses a lazy continuation line.</p></li>'
+Assert-Equal 'wrapped list produces one unordered list' ([string]([regex]::Matches($html, '<ul>').Count)) '1'
+Assert-NotContains 'list continuation does not become standalone paragraph' $html '</ul><p>'
+
 # Well-formedness, with the ac/ri prefixes bound as upload-page expects.
 $wrapped = '<root xmlns:ac="http://atlassian.com/content" xmlns:ri="http://atlassian.com/resource/identifier">' + $html + '</root>'
 $parsed = Select-Xml -Content $wrapped -XPath '//*' -ErrorAction SilentlyContinue -ErrorVariable xmlErr

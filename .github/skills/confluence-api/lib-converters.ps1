@@ -973,7 +973,16 @@ function Convert-MarkdownToStorage($markdown, $startMarker = '', $includeToc = $
             continue
         }
 
-        Add-CnvList
+        # A plain line after a list marker is a continuation of that item. This
+        # supports both conventional indented wrapping and Markdown's lazy
+        # continuation syntax. A blank line, heading, table, quote, code block, or
+        # new list item flushes the list before normal parsing resumes.
+        if ($listItems.Count -gt 0) {
+            $lastItem = $listItems[$listItems.Count - 1]
+            $lastItem.Text = $lastItem.Text + ' ' + $trim
+            continue
+        }
+
         [void]$para.Add($trim)
     }
 

@@ -132,11 +132,39 @@ WorkIQ is configured in `.vscode/mcp.json`. The CLI fallback skills use the
 current user's delegated Microsoft identity and caches; they never store a
 password or token in this repository.
 
-## 10. Verify
+## 10. Copilot Studio agents
+
+Install or update the preview `msagent` .NET global tool:
+
+```powershell
+dotnet tool install --global --prerelease Microsoft.Agents.Hosting.CLI
+# For an existing installation:
+dotnet tool update --global --prerelease Microsoft.Agents.Hosting.CLI
+```
+
+Ensure `%USERPROFILE%\.dotnet\tools` is on `PATH`, then open a new terminal.
+Create a delegated authentication profile and select the intended Power
+Platform environment:
+
+```powershell
+msagent --version
+msagent auth create
+msagent env list --json
+msagent env select '<environment-id>'
+```
+
+The CLI stores account state in its user-managed cache. Never copy that cache,
+tokens, or profile credentials into this repository. See the
+[`msagent-cli` skill](.github/skills/msagent-cli/SKILL.md) for command usage,
+deployment safeguards, connection handling, and testing.
+
+## 11. Verify
 
 Run:
 
 ```powershell
+msagent --version
+msagent auth status --json
 powershell -File ".github\skills\confluence-api\test-converters.ps1"
 powershell -File "scripts\verify-tooling.ps1"
 ```

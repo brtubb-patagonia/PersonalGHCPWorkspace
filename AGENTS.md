@@ -39,6 +39,7 @@ across personal projects.
 - `d365-odata`: D365FO OData metadata, reads, and guarded CSV writes
 - `d365-uat-sql`: Read-only D365FO UAT database queries
 - `m365-graph`: Read-only Microsoft Graph access
+- `msagent-cli`: Copilot Studio agent projects, deployments, connections, and guarded publishing through `msagent`
 - `reverselogix-sql`: ReverseLogix schema and data queries
 - `sharepoint-m365`: SharePoint/OneDrive access through Microsoft Graph
 - `snowflake`: Read-only SnowSQL schema exploration and analysis

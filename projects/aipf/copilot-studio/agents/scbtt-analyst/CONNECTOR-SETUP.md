@@ -33,9 +33,10 @@ confirmed Confluence writes. Every write still requires:
 
 ## D365 UAT contract
 
-The Fin & Ops Apps connector is fixed to:
+The Fin & Ops Apps connector requires its `dataset`/instance value as a bare
+host and is fixed to:
 
-- `https://patagonia-uat.sandbox.operations.dynamics.com`
+- `patagonia-uat.sandbox.operations.dynamics.com`
 
 Available operations are entity metadata/list, one-record get, bounded list,
 one-record create, one-record update, and one action execution. Delete and

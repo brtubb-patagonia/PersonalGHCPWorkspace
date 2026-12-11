@@ -11,6 +11,4 @@ toolInputs:
     value:
       kind: ValueReference
       type: "{\"type\":\"string\"}"
-      defaultValue: "\"https://patagonia-uat.sandbox.operations.dynamics.com\""
-
-
+      defaultValue: "\"patagonia-uat.sandbox.operations.dynamics.com\""

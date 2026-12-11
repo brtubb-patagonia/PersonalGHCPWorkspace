@@ -66,6 +66,24 @@ Deployment: `scbtt-pilot` (development, unpublished)
 All three are owned by Brian Tubb and run as delegated/invoker connections.
 Connection IDs are non-secret identifiers, but remain environment-specific.
 
+## Global environment test deployment
+
+Deployment: `scbtt-global-test` (test, unpublished)
+
+Target environment:
+`Default-46827196-0d1a-488c-949e-bb3ea6bdf141`
+
+Cloud agent ID: `56c7f321-aaf5-f111-84ec-0022483360cc`
+
+| Connector | Power Platform connection | Status |
+|---|---|---|
+| ADO MCP | `shared-adomcpserver-ded828c8-dfea-45a5-86b6-a66cb3c28db2` | Reused existing default-environment connection |
+| Fin & Ops Apps | `1e9b0a63847f48c681252d3328cd98da` | Connected, bound; targets the fixed UAT URL from the tool definition |
+| Confluence MCP v2p2 | `ecfb97dea875484fb763bdd420cc2e51` | Reused existing default-environment connection |
+
+This global test deployment is separate from `scbtt-pilot` in Patagonia TEST.
+It is not published.
+
 ## Deployment boundary
 
 The source project defines tool and connection-reference metadata. The current

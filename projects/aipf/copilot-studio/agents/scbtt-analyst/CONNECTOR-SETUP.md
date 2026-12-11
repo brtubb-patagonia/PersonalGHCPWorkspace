@@ -38,12 +38,15 @@ host and is fixed to:
 
 - `patagonia-uat.sandbox.operations.dynamics.com`
 
-Available operations are entity metadata/list, one-record get, bounded list,
-one-record create, one-record update, and one action execution. Delete and
-arbitrary endpoint selection are not exposed. Entity and field access remains
-controlled by the delegated user's D365 permissions. The prompt still requires
-metadata validation, current/proposed values, explicit confirmation, a single
-write, and read-back verification.
+Available operations include the Dynamics 365 ERP MCP discovery surface plus
+entity list, one-record get, bounded list, one-record create, one-record
+update, and one action execution. The MCP layer is used to discover exact
+entity names, fields, key order, and actions instead of maintaining entity-
+specific key recipes in the prompt. Delete and arbitrary endpoint selection
+are not exposed. Entity and field access remains controlled by the delegated
+user's D365 permissions. The prompt still requires metadata validation,
+current/proposed values, explicit confirmation, a single write, and read-back
+verification.
 
 ## Figma contract
 

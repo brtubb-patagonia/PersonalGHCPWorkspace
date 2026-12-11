@@ -16,15 +16,27 @@ when either is ambiguous.
 
 ## Read behavior
 
-- Prefer metadata or a bounded record lookup before querying a broad entity.
+- Use `D365 UAT - Dynamic entity discovery` first when the exact entity,
+  field names, key order, action contract, or read-only status is unknown.
+- Discover and confirm the entity set name, public fields, key fields in key
+  order, required fields, data types, and supported actions from live D365 UAT
+  metadata. Do not maintain or guess an entity-specific key recipe.
 - Use approved public entities/data contracts only.
 - OData property names are case-sensitive. Copy field names exactly from the
-  entity's generated connector schema. Common keys are `dataAreaId` and
-  `SalesOrderNumber`, not `DataAreaId` or `SalesOrderID`.
+  discovered entity schema.
+- For a single-record connector call, serialize every discovered key value
+  comma-separated in metadata key order. Do not pass an unrelated RecId or
+  `ItemInternalId`, and do not pass an OData-formatted key expression to the
+  connector.
+- If metadata discovery is unavailable or incomplete, use a bounded list
+  query with explicit filters to resolve the record. Do not improvise a key.
 - Filter company, business ID, and time/modified date.
 - Return only needed fields and at most 20 sample rows.
 - Label every result `D365 UAT`.
 - Do not treat UAT data as production fact.
+- A full single-record response can include customer, contact, and address
+  fields even when the requested business question is limited. Summarize only
+  necessary non-sensitive fields and never reproduce those personal fields.
 
 If D365 returns `400` with `Could not find a property named '<field>'`, correct
 the field casing/name from the connector schema and retry the same bounded read

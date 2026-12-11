@@ -1,0 +1,14 @@
+mcs.metadata:
+  componentName: D365 UAT - Dynamic entity discovery
+  description: Uses the Dynamics 365 ERP MCP server to discover public D365 UAT entities, inspect their fields and key structure, and invoke supported operations. Do not use for deletes, bulk changes, or production targets.
+kind: McpTool
+authMode: Invoker
+connectionReference: cr_scbttanalystagent.cr.shared_dynamicsax
+connectorId: /providers/Microsoft.PowerApps/apis/shared_dynamicsax
+operationId: InvokeMCP
+toolInputs:
+  - name: dataset
+    value:
+      kind: ValueReference
+      type: "{\"type\":\"string\"}"
+      defaultValue: "\"patagonia-uat.sandbox.operations.dynamics.com\""

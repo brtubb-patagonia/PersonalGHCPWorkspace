@@ -25,9 +25,9 @@
         "objectType": "User"
       },
       "createdTime": "2026-12-11T20:49:58.1812136+00:00",
-      "changedTime": "2026-12-11T21:45:41.1598647+00:00",
+      "changedTime": "2026-12-11T21:50:57.9361717+00:00",
       "agentState": "Saved",
-      "entityTag": "13"
+      "entityTag": "15"
     }
   ],
   "agentDeployments": [
@@ -80,10 +80,10 @@
         "objectId": "5538162f-c6b3-43d5-aef4-b96dd0174cc5",
         "objectType": "User"
       },
-      "lastDeployedTime": "2026-12-11T21:45:40.7227413+00:00",
+      "lastDeployedTime": "2026-12-11T21:50:57.4963352+00:00",
       "createdTime": "2026-12-11T21:30:39.251933+00:00",
-      "changedTime": "2026-12-11T21:45:41.1452315+00:00",
-      "entityTag": "6",
+      "changedTime": "2026-12-11T21:50:57.9211179+00:00",
+      "entityTag": "8",
       "isQuarantined": false,
       "isEnabled": true
     }

@@ -1,0 +1,14 @@
+mcs.metadata:
+  componentName: D365 UAT - Execute action
+  description: Executes one approved D365 UAT public-entity action with explicit parameters and confirmation. The environment is fixed to Patagonia UAT.
+kind: ConnectorTool
+authMode: Invoker
+connectionReference: cr_scbttanalystagent.cr.shared_dynamicsax
+connectorId: /providers/Microsoft.PowerApps/apis/shared_dynamicsax
+operationId: ExecuteProcedure
+toolInputs:
+  - name: dataset
+    value:
+      kind: ValueReference
+      type: "{\"type\":\"string\"}"
+      defaultValue: "\"https://patagonia-uat.sandbox.operations.dynamics.com\""

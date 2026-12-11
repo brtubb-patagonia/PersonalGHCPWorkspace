@@ -9,6 +9,7 @@
       "description": "Managed cross-system analyst for SCBTT requirements, delivery, data, telemetry, and support workflows.",
       "agentType": "MCSAgent",
       "agentLocation": "SCBTT Analyst Agent",
+      "mcsAgentId": "2011760b-a6f5-f111-84eb-7c1e520244db",
       "mcsSchemaName": "cr_scbttanalystagent",
       "origin": "AgentHostCLI",
       "owner": {
@@ -19,11 +20,44 @@
         "objectId": "5538162f-c6b3-43d5-aef4-b96dd0174cc5",
         "objectType": "User"
       },
+      "lastDeployedBy": {
+        "objectId": "5538162f-c6b3-43d5-aef4-b96dd0174cc5",
+        "objectType": "User"
+      },
       "createdTime": "2026-12-11T20:49:58.1812136+00:00",
-      "changedTime": "2026-12-11T20:49:58.1812136+00:00",
+      "changedTime": "2026-12-11T21:22:30.3665217+00:00",
       "agentState": "Saved",
-      "entityTag": "1"
+      "entityTag": "7"
     }
   ],
-  "agentDeployments": []
+  "agentDeployments": [
+    {
+      "deploymentId": "8d88e64f-3b6b-4eda-b5c5-5e37444e360c",
+      "agentId": "1fb6431a-9931-4224-a534-88f970fb6a9a",
+      "agentType": "MCSAgent",
+      "deploymentType": "dev",
+      "deploymentName": "scbtt-pilot",
+      "tenantId": "46827196-0d1a-488c-949e-bb3ea6bdf141",
+      "homeEnvironmentId": "dbbeacfa-8068-4567-9ac6-7ccf0a494921",
+      "environmentId": "dbbeacfa-8068-4567-9ac6-7ccf0a494921",
+      "dataverseUrl": "https://patagoniatest.crm.dynamics.com/",
+      "mcsAgentId": "2011760b-a6f5-f111-84eb-7c1e520244db",
+      "oauthConnections": [],
+      "channels": [],
+      "createdBy": {
+        "objectId": "5538162f-c6b3-43d5-aef4-b96dd0174cc5",
+        "objectType": "User"
+      },
+      "lastDeployedBy": {
+        "objectId": "5538162f-c6b3-43d5-aef4-b96dd0174cc5",
+        "objectType": "User"
+      },
+      "lastDeployedTime": "2026-12-11T21:22:29.594408+00:00",
+      "createdTime": "2026-12-11T21:00:54.5430307+00:00",
+      "changedTime": "2026-12-11T21:22:30.3529597+00:00",
+      "entityTag": "6",
+      "isQuarantined": false,
+      "isEnabled": true
+    }
+  ]
 }

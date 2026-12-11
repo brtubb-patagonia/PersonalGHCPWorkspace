@@ -4,4 +4,3 @@ mcs.metadata:
   schemaName: cr_scbttanalystagent.skill.scbtt-confluence
 kind: InlineAgentSkill
 skillFolderName: scbtt-confluence
-authoringSource: Blank

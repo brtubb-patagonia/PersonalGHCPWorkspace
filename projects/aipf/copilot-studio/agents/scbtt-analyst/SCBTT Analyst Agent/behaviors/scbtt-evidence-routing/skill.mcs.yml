@@ -4,4 +4,3 @@ mcs.metadata:
   schemaName: cr_scbttanalystagent.skill.scbtt-evidence-routing
 kind: InlineAgentSkill
 skillFolderName: scbtt-evidence-routing
-authoringSource: Blank

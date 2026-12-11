@@ -1,0 +1,30 @@
+﻿{
+  "swagger": "2.0",
+  "info": {
+    "title": "Confluence MCP v2p2",
+    "description": "Searches and reads Patagonia Confluence pages for processes, TSDs, functional designs, and runbooks, and supports explicitly confirmed page and comment writes.",
+    "version": "1.0.0"
+  },
+  "host": "mcp.atlassian.com",
+  "basePath": "/",
+  "schemes": [
+    "https"
+  ],
+  "paths": {
+    "/v2/mcp": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Immediate Response"
+          }
+        },
+        "x-ms-agentic-protocol": "mcp-streamable-1.0",
+        "operationId": "InvokeServer",
+        "summary": "Confluence MCP v2p2",
+        "description": "Searches and reads Patagonia Confluence pages for processes, TSDs, functional designs, and runbooks, and supports explicitly confirmed page and comment writes."
+      }
+    }
+  },
+  "securityDefinitions": {},
+  "security": []
+}

@@ -1,0 +1,21 @@
+﻿{
+  "connectorid": "f457fe9a-d971-4770-9d1f-8ba6bd3dff7f",
+  "name": "new_5Fconfluence-20mcp-20v2p2",
+  "displayname": "Confluence MCP v2p2",
+  "description": "Searches and reads Patagonia Confluence pages for processes, TSDs, functional designs, and runbooks, and supports explicitly confirmed page and comment writes.",
+  "connectorinternalid": "shared_new-5fconfluence-20mcp-20v2p2-5fb36b9a0beb94e237",
+  "openapidefinition": "connectors/new_5Fconfluence-20mcp-20v2p2-f457fe9a-d971-4770-9d1f-8ba6bd3dff7f/openapidefinition.json",
+  "connectionparameters": "connectors/new_5Fconfluence-20mcp-20v2p2-f457fe9a-d971-4770-9d1f-8ba6bd3dff7f/connectionparameters.json",
+  "connectionparametersets": null,
+  "policytemplateinstances": "connectors/new_5Fconfluence-20mcp-20v2p2-f457fe9a-d971-4770-9d1f-8ba6bd3dff7f/policytemplateinstances.json",
+  "iconbrandcolor": "#007ee5",
+  "iconblob": "connectors/new_5Fconfluence-20mcp-20v2p2-f457fe9a-d971-4770-9d1f-8ba6bd3dff7f/iconblob.png",
+  "connectortype": 1,
+  "statecode": 0,
+  "statuscode": 1,
+  "ismanaged": false,
+  "componentstate": 0,
+  "createdon": "2026-12-11T21:09:46Z",
+  "modifiedon": "2026-12-11T21:10:00Z",
+  "versionnumber": 760010595
+}

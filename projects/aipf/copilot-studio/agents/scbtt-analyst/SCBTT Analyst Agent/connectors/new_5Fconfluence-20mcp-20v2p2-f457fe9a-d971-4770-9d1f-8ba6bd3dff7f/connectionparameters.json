@@ -1,0 +1,19 @@
+﻿{
+  "token": {
+    "type": "oauthSetting",
+    "oAuthSettings": {
+      "identityProvider": "oauth2pkcewithprm",
+      "redirectMode": "GlobalPerConnector",
+      "redirectUrl": "https://global.consent.azure-apim.net/redirect/new-5fconfluence-20mcp-20v2p2-5fb36b9a0beb94e237",
+      "properties": {
+        "IsFirstParty": "False",
+        "IsOnbehalfofLoginSupported": false
+      },
+      "customParameters": {
+        "ServerUrl": {
+          "value": "https://mcp.atlassian.com/v2/mcp?tools=all"
+        }
+      }
+    }
+  }
+}

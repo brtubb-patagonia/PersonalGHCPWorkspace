@@ -25,19 +25,21 @@ when either is ambiguous.
 
 ## Pilot write contract
 
-A D365 write tool is allowed only if it enforces all of these outside the
-prompt layer:
+The pilot permits entities and actions available to the delegated user in
+Patagonia UAT, but only through tools whose environment is hard-coded outside
+the prompt layer. The operation allowlist is:
 
-1. Hard-coded UAT environment.
-2. Explicit entity allowlist.
-3. Explicit operation allowlist.
-4. Allowed field list and required identifiers.
-5. Delegated identity plus source authorization.
-6. Single-record or tightly bounded batch behavior.
-7. Validation and read-back after write.
-8. Audit entry containing user, entity, record, operation, and result.
+- Get entity metadata/list
+- Get one record
+- List records with bounded OData filters
+- Create one record
+- Update one record
+- Execute one explicitly supplied entity action
 
-No raw-generic D365 write tool is permitted.
+Delete is not exposed. Bulk operations and arbitrary endpoints are not exposed.
+The signed-in user's D365 security and entity permissions remain authoritative.
+Validate the entity, key fields, required fields, and field types before a
+create, update, or action; use the D365 entity metadata.
 
 ## Confirmation
 
@@ -59,6 +61,7 @@ report the exact state; never retry a write automatically.
 - Production writes
 - Deletes
 - Bulk updates
+- Arbitrary or dynamic environment URLs
 - Configuration, security, workflow, or parameter changes
 - Batch execution or environment administration
 - Credential, connection, or role changes

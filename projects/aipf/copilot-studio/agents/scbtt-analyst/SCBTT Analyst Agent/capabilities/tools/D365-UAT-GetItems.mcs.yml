@@ -1,0 +1,14 @@
+mcs.metadata:
+  componentName: D365 UAT - List records
+  description: Lists records from an authorized public entity in the fixed Patagonia UAT environment. Use filters, select, and top-count to bound results.
+kind: ConnectorTool
+authMode: Invoker
+connectionReference: cr_scbttanalystagent.cr.shared_dynamicsax
+connectorId: /providers/Microsoft.PowerApps/apis/shared_dynamicsax
+operationId: GetItems
+toolInputs:
+  - name: dataset
+    value:
+      kind: ValueReference
+      type: "{\"type\":\"string\"}"
+      defaultValue: "\"https://patagonia-uat.sandbox.operations.dynamics.com\""

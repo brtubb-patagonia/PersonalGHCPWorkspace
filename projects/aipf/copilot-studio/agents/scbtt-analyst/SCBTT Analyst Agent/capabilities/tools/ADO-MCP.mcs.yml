@@ -1,0 +1,8 @@
+mcs.metadata:
+  componentName: Azure DevOps MCP
+  description: Azure DevOps MCP access for SCBTT. Pilot policy permits only work items, comments, relations, PR metadata, approved repository files, and wiki reads; no write action may be invoked.
+kind: McpTool
+authMode: Invoker
+connectionReference: cr_scbttanalystagent.cr.shared_adomcpserver
+connectorId: /providers/Microsoft.PowerApps/apis/shared_adomcpserver
+operationId: invokeAdomcpServer

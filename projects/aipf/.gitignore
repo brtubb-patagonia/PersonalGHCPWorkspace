@@ -1,9 +1,5 @@
-# Copilot Studio sync/runtime state
-**/.mcs/.connections-cache.json
-**/.mcs/.connectors-cache.json
-**/.mcs/.connectors-download.json
-**/.mcs/.connectors-sync.json
-**/.mcs/changetoken.txt
+# Copilot Studio generated sync/runtime state
+**/.mcs/
 
 # Local connector credentials or account bindings
 **/auth.json

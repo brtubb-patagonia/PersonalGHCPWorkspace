@@ -1,0 +1,14 @@
+mcs.metadata:
+  componentName: D365 UAT - Update record
+  description: Updates one record in an authorized public entity in the fixed Patagonia UAT environment. Requires current/proposed values and explicit confirmation.
+kind: ConnectorTool
+authMode: Invoker
+connectionReference: cr_scbttanalystagent.cr.shared_dynamicsax
+connectorId: /providers/Microsoft.PowerApps/apis/shared_dynamicsax
+operationId: PatchItem
+toolInputs:
+  - name: dataset
+    value:
+      kind: ValueReference
+      type: "{\"type\":\"string\"}"
+      defaultValue: "\"https://patagonia-uat.sandbox.operations.dynamics.com\""

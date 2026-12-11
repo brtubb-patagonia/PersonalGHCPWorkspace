@@ -33,7 +33,9 @@ Status: complete
 
 ## Phase 1 - read-only core tools
 
-Status: blocked on connector selection and permissions
+Status: in progress - ADO, Confluence, and D365 UAT are connected and bound
+in the unpublished `scbtt-pilot` development deployment; Figma is blocked on
+a tenant connector
 
 For each connector, record:
 
@@ -49,11 +51,12 @@ For each connector, record:
 
 Priority order:
 
-1. Azure DevOps read-only
-2. Confluence read plus a separately enabled, confirmed write subset
+1. Azure DevOps read-only - connected and bound
+2. Confluence read plus a separately enabled, confirmed write subset - connected and bound
 3. Snowflake approved read views
 4. Application Insights read-only
-5. D365 UAT read/write wrapper
+5. D365 UAT read/write wrapper - connected and bound; six UAT-fixed connector tools deployed
+6. Figma read MCP - no tenant connector found; awaiting admin/owner enablement
 
 Exit criterion: one read smoke test per source succeeds for the intended user
 and a blocked/denied source remains blocked without fallback.

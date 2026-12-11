@@ -1,0 +1,3 @@
+connectionReferences:
+  - connectionReferenceLogicalName: cr_scbttanalystagent.cr.shared_dynamicsax
+    connectorId: /providers/Microsoft.PowerApps/apis/shared_dynamicsax

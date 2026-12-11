@@ -1,0 +1,19 @@
+mcs.metadata:
+  componentName: Confluence MCP
+  description: Live Confluence search/read plus explicitly confirmed, read-back-verified page and comment writes for approved SCBTT spaces. Destructive actions are excluded.
+kind: McpTool
+authMode: Invoker
+connectionReference: cr_scbttanalystagent.cr.shared_new-5fconfluence-20mcp-20v2p2-5fb36b9a0beb94e237
+connectorId: /providers/Microsoft.PowerApps/apis/shared_new-5fconfluence-20mcp-20v2p2-5fb36b9a0beb94e237
+operationId: InvokeServer
+allowedTools:
+  - atlassianUserInfo
+  - getAccessibleAtlassianResources
+  - getConfluenceContent
+  - searchConfluence
+  - search
+  - discover
+  - executeRead
+  - createConfluenceContent
+  - updateConfluenceContent
+  - executeWrite

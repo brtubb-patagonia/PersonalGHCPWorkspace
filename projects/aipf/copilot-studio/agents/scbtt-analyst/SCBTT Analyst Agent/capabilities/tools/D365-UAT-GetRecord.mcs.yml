@@ -1,0 +1,14 @@
+mcs.metadata:
+  componentName: D365 UAT - Get record
+  description: Gets one authorized public-entity record by ID from the fixed Patagonia UAT environment.
+kind: ConnectorTool
+authMode: Invoker
+connectionReference: cr_scbttanalystagent.cr.shared_dynamicsax
+connectorId: /providers/Microsoft.PowerApps/apis/shared_dynamicsax
+operationId: GetItem
+toolInputs:
+  - name: dataset
+    value:
+      kind: ValueReference
+      type: "{\"type\":\"string\"}"
+      defaultValue: "\"https://patagonia-uat.sandbox.operations.dynamics.com\""

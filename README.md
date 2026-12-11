@@ -5,7 +5,8 @@ Patagonia development environments.
 
 This repository keeps reusable tooling patterns while excluding source-project
 reports, incident investigations, product data, and other project-specific
-artifacts.
+artifacts. `projects/aipf/` is an intentional interim exception for the
+source-controlled AIPF pilot while it awaits a dedicated repository.
 
 ## Start Here
 
@@ -28,6 +29,7 @@ supplied explicitly.
 .vscode/mcp.json           MCP server configuration
 config/tooling.json        Shared organization/service defaults
 config/patagonia/          D365 and Patagonia environment metadata
+projects/aipf/             AIPF program documents and Copilot Studio projects
 scripts/                   Cross-skill helpers and verification scripts
 tmp/                       Ignored local query and staging output
 ```

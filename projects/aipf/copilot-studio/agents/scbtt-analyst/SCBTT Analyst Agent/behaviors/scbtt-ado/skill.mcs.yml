@@ -1,0 +1,7 @@
+mcs.metadata:
+  componentName: scbtt-ado
+  description: Reads and analyzes Patagonia Azure DevOps work items, relations, comments, PR metadata, wiki content, and approved code pointers for SCBTT requirements and triage.
+  schemaName: cr_scbttanalystagent.skill.scbtt-ado
+kind: InlineAgentSkill
+skillFolderName: scbtt-ado
+authoringSource: Blank

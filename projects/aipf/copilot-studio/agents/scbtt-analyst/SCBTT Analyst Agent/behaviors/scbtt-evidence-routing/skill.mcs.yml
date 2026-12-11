@@ -1,0 +1,7 @@
+mcs.metadata:
+  componentName: scbtt-evidence-routing
+  description: Selects approved SCBTT evidence sources, aligns environments and freshness, and synthesizes verified facts without crossing source permissions.
+  schemaName: cr_scbttanalystagent.skill.scbtt-evidence-routing
+kind: InlineAgentSkill
+skillFolderName: scbtt-evidence-routing
+authoringSource: Blank

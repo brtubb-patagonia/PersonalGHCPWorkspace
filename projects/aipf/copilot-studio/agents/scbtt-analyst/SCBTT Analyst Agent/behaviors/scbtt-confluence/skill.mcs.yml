@@ -1,0 +1,7 @@
+mcs.metadata:
+  componentName: scbtt-confluence
+  description: Finds and reads approved SCBTT Confluence documentation, builds sourced drafts, and handles narrowly confirmed page or comment writes.
+  schemaName: cr_scbttanalystagent.skill.scbtt-confluence
+kind: InlineAgentSkill
+skillFolderName: scbtt-confluence
+authoringSource: Blank

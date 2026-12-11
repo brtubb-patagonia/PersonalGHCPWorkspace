@@ -1,0 +1,7 @@
+mcs.metadata:
+  componentName: scbtt-d365-uat
+  description: Investigates approved D365 UAT data and controls narrow, reversible pilot writes through explicitly allowlisted tools.
+  schemaName: cr_scbttanalystagent.skill.scbtt-d365-uat
+kind: InlineAgentSkill
+skillFolderName: scbtt-d365-uat
+authoringSource: Blank

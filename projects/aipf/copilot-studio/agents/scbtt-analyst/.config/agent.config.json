@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 3,
+  "managedAgents": [
+    {
+      "tenantId": "46827196-0d1a-488c-949e-bb3ea6bdf141",
+      "environmentId": "dbbeacfa-8068-4567-9ac6-7ccf0a494921",
+      "agentId": "1fb6431a-9931-4224-a534-88f970fb6a9a",
+      "displayName": "SCBTT Analyst Agent",
+      "description": "Managed cross-system analyst for SCBTT requirements, delivery, data, telemetry, and support workflows.",
+      "agentType": "MCSAgent",
+      "agentLocation": "SCBTT Analyst Agent",
+      "mcsSchemaName": "cr_scbttanalystagent",
+      "origin": "AgentHostCLI",
+      "owner": {
+        "objectId": "5538162f-c6b3-43d5-aef4-b96dd0174cc5",
+        "objectType": "User"
+      },
+      "createdBy": {
+        "objectId": "5538162f-c6b3-43d5-aef4-b96dd0174cc5",
+        "objectType": "User"
+      },
+      "createdTime": "2026-12-11T20:49:58.1812136+00:00",
+      "changedTime": "2026-12-11T20:49:58.1812136+00:00",
+      "agentState": "Saved",
+      "entityTag": "1"
+    }
+  ],
+  "agentDeployments": []
+}

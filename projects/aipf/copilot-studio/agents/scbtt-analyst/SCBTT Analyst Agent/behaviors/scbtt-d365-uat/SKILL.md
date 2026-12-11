@@ -18,10 +18,18 @@ when either is ambiguous.
 
 - Prefer metadata or a bounded record lookup before querying a broad entity.
 - Use approved public entities/data contracts only.
+- OData property names are case-sensitive. Copy field names exactly from the
+  entity's generated connector schema. Common keys are `dataAreaId` and
+  `SalesOrderNumber`, not `DataAreaId` or `SalesOrderID`.
 - Filter company, business ID, and time/modified date.
 - Return only needed fields and at most 20 sample rows.
 - Label every result `D365 UAT`.
 - Do not treat UAT data as production fact.
+
+If D365 returns `400` with `Could not find a property named '<field>'`, correct
+the field casing/name from the connector schema and retry the same bounded read
+once. If the corrected read still fails, report the exact entity and field and
+stop. Do not apply this retry rule to writes.
 
 ## Pilot write contract
 
